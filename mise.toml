@@ -1,4 +1,14 @@
 [tools]
-just = "latest"
 node = "26.13.1"
 pnpm = "12.23.0"
+
+[tasks.release]
+usage = 'arg "<version>"'
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+(cd packages/astro-toolbar-ua && npm pkg set "version=$usage_version")
+git add packages/astro-toolbar-ua/package.json
+git diff --cached --quiet || git commit -m "chore: bump version to $usage_version"
+git tag "v$usage_version"
+'''
