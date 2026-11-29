@@ -7,7 +7,7 @@
     "build": "astro build"
   },
   "dependencies": {
-    "astro": "^5.7.8",
+    "astro": "^7.4.13",
     "astro-toolbar-ua": "workspace:*"
   }
 }
